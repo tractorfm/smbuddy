@@ -1,3 +1,9 @@
+const CANONICAL_HOST = "smbuddy.co";
+const REDIRECT_TO_CANONICAL_HOSTS = new Set([
+  "www.smbuddy.co",
+  "smbuddy-landing.pages.dev",
+]);
+
 const MARKDOWN_ROUTES = new Map([
   ["/", "/index.md"],
   ["/security", "/security.md"],
@@ -32,13 +38,40 @@ function resolveMarkdownPath(pathname) {
   return null;
 }
 
+function withNoIndex(response) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    return next();
+  const url = new URL(request.url);
+  const host = url.hostname.toLowerCase();
+
+  // Redirect legacy *.pages.dev default host and www to the canonical domain.
+  if (REDIRECT_TO_CANONICAL_HOSTS.has(host)) {
+    const target = new URL(url.pathname + url.search, `https://${CANONICAL_HOST}`);
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: target.toString(),
+        "Cache-Control": "public, max-age=3600",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
   }
 
-  const url = new URL(request.url);
+  const isPreviewHost = host !== CANONICAL_HOST && host.endsWith(".pages.dev");
+
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    const res = await next();
+    return isPreviewHost ? withNoIndex(res) : res;
+  }
 
   // Direct alias support for /privacy.md and /terms.md without route collisions.
   if (url.pathname === "/privacy.md" || url.pathname === "/terms.md") {
@@ -50,6 +83,9 @@ export async function onRequest(context) {
         const headers = new Headers(mdResponse.headers);
         headers.set("Content-Type", "text/markdown; charset=utf-8");
         headers.set("Vary", "Accept");
+        if (isPreviewHost) {
+          headers.set("X-Robots-Tag", "noindex, nofollow");
+        }
         return new Response(mdResponse.body, {
           status: mdResponse.status,
           statusText: mdResponse.statusText,
@@ -64,23 +100,29 @@ export async function onRequest(context) {
     url.pathname.endsWith(".md") ||
     !prefersMarkdown(request.headers.get("Accept"))
   ) {
-    return next();
+    const res = await next();
+    return isPreviewHost ? withNoIndex(res) : res;
   }
 
   const markdownPath = resolveMarkdownPath(url.pathname);
   if (!markdownPath || !env?.ASSETS) {
-    return next();
+    const res = await next();
+    return isPreviewHost ? withNoIndex(res) : res;
   }
 
   const mdUrl = new URL(markdownPath, url.origin);
   const mdResponse = await env.ASSETS.fetch(new Request(mdUrl, request));
   if (!mdResponse.ok) {
-    return next();
+    const res = await next();
+    return isPreviewHost ? withNoIndex(res) : res;
   }
 
   const headers = new Headers(mdResponse.headers);
   headers.set("Content-Type", "text/markdown; charset=utf-8");
   headers.set("Vary", "Accept");
+  if (isPreviewHost) {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
   return new Response(mdResponse.body, {
     status: mdResponse.status,
     statusText: mdResponse.statusText,
