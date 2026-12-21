@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Privacy Policy
+description: How SMBuddy (Holy Traction OÜ, Tallinn, Estonia) collects, processes, and protects personal data under GDPR and applicable US privacy laws.
 ---
 # Privacy Policy
 

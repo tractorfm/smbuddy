@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Terms of Service
+description: Terms of Service for SMBuddy subscription AI integration services, including pause rules, IP ownership, AI disclaimers, and client-owned infrastructure responsibilities.
 ---
 # Terms of Service
 

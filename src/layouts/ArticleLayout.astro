@@ -1,0 +1,635 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import NavBar from "../components/NavBar.astro";
+import Footer from "../components/Footer.astro";
+import {
+  SITE,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  toCanonicalUrl,
+  type FaqItem,
+} from "../data/site";
+
+interface RelatedArticle {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  readingTime: string;
+}
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  tldr: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  category: string;
+  tags: string[];
+  readingTime: string;
+  author: string;
+  faqs: FaqItem[];
+  relatedArticles: RelatedArticle[];
+}
+
+const {
+  slug,
+  title,
+  description,
+  tldr,
+  pubDate,
+  updatedDate,
+  category,
+  tags,
+  readingTime,
+  author,
+  faqs,
+  relatedArticles,
+} = Astro.props;
+
+const canonicalPath = `/articles/${slug}/`;
+const markdownHref = `/articles/${slug}.md`;
+const canonicalUrl = toCanonicalUrl(canonicalPath);
+const publishedIso = pubDate.toISOString();
+const modifiedIso = (updatedDate ?? pubDate).toISOString();
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
+const articleSchema = {
+  "@type": "Article",
+  "@id": `${canonicalUrl}#article`,
+  headline: title,
+  description,
+  inLanguage: "en",
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": canonicalUrl,
+  },
+  image: [SITE.ogImage],
+  author: {
+    "@type": "Person",
+    "@id": `${SITE.url}/#founder`,
+    name: author,
+    url: SITE.founder.linkedinUrl,
+    sameAs: [SITE.founder.linkedinUrl, SITE.founder.xUrl],
+  },
+  publisher: { "@id": `${SITE.url}/#organization` },
+  articleSection: category,
+  keywords: tags.join(", "),
+};
+
+const jsonLd: Array<Record<string, unknown>> = [
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Articles", path: "/articles/" },
+    { name: title, path: canonicalPath },
+  ]),
+  articleSchema,
+];
+
+if (faqs.length > 0) {
+  jsonLd.push(buildFaqSchema(faqs));
+}
+---
+
+<BaseLayout
+  title={`${title} – SMBuddy`}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  publishedTime={publishedIso}
+  modifiedTime={modifiedIso}
+  author={author}
+  section={category}
+  tags={tags}
+  markdownHref={markdownHref}
+  jsonLd={jsonLd}
+>
+  <NavBar />
+  <main>
+    <article class="section article-page">
+      <div class="container">
+        <div class="article-shell">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/articles/">Articles</a>
+            <span aria-hidden="true">/</span>
+            <span>{category}</span>
+          </nav>
+
+          <header class="article-header">
+            <span class="article-category">{category}</span>
+            <h1>{title}</h1>
+            <p class="article-lead">{description}</p>
+
+            <div class="article-meta">
+              <span>
+                By{" "}
+                <a
+                  href={SITE.founder.linkedinUrl}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {author}
+                </a>
+                {" "}· Founder, SMBuddy
+              </span>
+              <span class="meta-dot" aria-hidden="true"></span>
+              <time datetime={publishedIso}>Published {formatDate(pubDate)}</time>
+              {
+                updatedDate && (
+                  <>
+                    <span class="meta-dot" aria-hidden="true"></span>
+                    <time datetime={modifiedIso}>
+                      Updated {formatDate(updatedDate)}
+                    </time>
+                  </>
+                )
+              }
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span>{readingTime}</span>
+              <span class="meta-dot" aria-hidden="true"></span>
+              <a href={markdownHref} class="md-link">Markdown</a>
+            </div>
+          </header>
+
+          <aside class="tldr-box" aria-label="Quick answer">
+            <div class="tldr-label">Quick Answer</div>
+            <p>{tldr}</p>
+          </aside>
+
+          <div class="article-prose">
+            <slot />
+          </div>
+
+          {
+            faqs.length > 0 && (
+              <section class="article-faq" aria-labelledby="article-faq-heading">
+                <h2 id="article-faq-heading">Frequently Asked Questions</h2>
+                <div class="article-faq-list">
+                  {faqs.map((faq) => (
+                    <details class="article-faq-item" open>
+                      <summary>{faq.q}</summary>
+                      <p>{faq.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
+          <aside class="article-cta">
+            <span class="eyebrow">Work With SMBuddy</span>
+            <h2>Want practical AI workflows running inside your own stack?</h2>
+            <p>
+              SMBuddy builds AI assistants, n8n automations, WhatsApp/Telegram
+              bots, and internal dashboards inside your own accounts and servers
+              on a flat monthly subscription ($6,000/month, pause anytime, first
+              working result in 24–48 hours).
+            </p>
+            <div class="article-cta-actions">
+              <a href="/#booking" class="btn btn-primary">Book 20-min intro call</a>
+              <a href="/security/" class="btn btn-secondary">
+                Security &amp; data ownership
+              </a>
+            </div>
+          </aside>
+
+          {
+            relatedArticles.length > 0 && (
+              <section class="related-section" aria-labelledby="related-heading">
+                <h2 id="related-heading">More Practical Guides</h2>
+                <div class="related-grid">
+                  {relatedArticles.map((item) => (
+                    <a href={`/articles/${item.slug}/`} class="related-card">
+                      <span class="related-meta">
+                        {item.category} · {item.readingTime}
+                      </span>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+        </div>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .article-page {
+    padding-top: calc(80px + var(--space-2xl));
+  }
+
+  .article-shell {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.825rem;
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-lg);
+  }
+
+  .breadcrumbs a {
+    color: var(--text-secondary);
+    transition: color var(--duration-fast);
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--text-primary);
+  }
+
+  .article-header {
+    margin-bottom: var(--space-xl);
+  }
+
+  .article-category {
+    display: inline-block;
+    padding: 5px 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6ba3f7;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-pill);
+    margin-bottom: var(--space-md);
+  }
+
+  .article-header h1 {
+    font-size: clamp(1.9rem, 4.4vw, 2.85rem);
+    line-height: 1.12;
+    margin-bottom: var(--space-md);
+  }
+
+  .article-lead {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    max-width: none;
+    margin-bottom: var(--space-lg);
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .article-meta a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .article-meta a:hover {
+    color: var(--text-primary);
+  }
+
+  .meta-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+    opacity: 0.6;
+  }
+
+  .md-link {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+  }
+
+  .tldr-box {
+    padding: var(--space-lg) var(--space-xl);
+    background: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.09),
+      rgba(45, 212, 191, 0.06)
+    );
+    border: 1px solid var(--border-accent);
+    border-left: 3px solid var(--accent-teal);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .tldr-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-teal);
+    margin-bottom: var(--space-xs);
+  }
+
+  .tldr-box p {
+    color: var(--text-primary);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    max-width: none;
+  }
+
+  .article-prose :global(h2) {
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border);
+    line-height: 1.25;
+  }
+
+  .article-prose :global(h3) {
+    font-size: 1.15rem;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-sm);
+    line-height: 1.3;
+  }
+
+  .article-prose :global(p) {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.78;
+    margin-bottom: var(--space-md);
+    max-width: none;
+  }
+
+  .article-prose :global(strong) {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .article-prose :global(a) {
+    color: #6ba3f7;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .article-prose :global(a:hover) {
+    color: var(--accent-teal);
+  }
+
+  .article-prose :global(ul),
+  .article-prose :global(ol) {
+    padding-left: 1.5em;
+    margin-bottom: var(--space-lg);
+    list-style: disc;
+  }
+
+  .article-prose :global(ol) {
+    list-style: decimal;
+  }
+
+  .article-prose :global(li) {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    line-height: 1.72;
+    margin-bottom: var(--space-sm);
+  }
+
+  .article-prose :global(blockquote) {
+    margin: var(--space-lg) 0;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: var(--radius-sm);
+  }
+
+  .article-prose :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .article-prose :global(code) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+
+  .article-prose :global(pre) {
+    margin: var(--space-lg) 0;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+  }
+
+  .article-prose :global(pre code) {
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .article-prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-xl) 0;
+    font-size: 0.9rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .article-prose :global(thead) {
+    background: var(--bg-elevated);
+  }
+
+  .article-prose :global(th),
+  .article-prose :global(td) {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .article-prose :global(th) {
+    color: var(--text-primary);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .article-prose :global(td) {
+    color: var(--text-secondary);
+  }
+
+  .article-prose :global(tr:last-child td) {
+    border-bottom: none;
+  }
+
+  .article-prose :global(.fav) {
+    color: var(--accent-teal);
+    font-weight: 600;
+    background: rgba(45, 212, 191, 0.08);
+  }
+
+  .article-faq {
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+  }
+
+  .article-faq h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .article-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .article-faq-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .article-faq-item summary {
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .article-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .article-faq-item p {
+    margin-top: var(--space-sm);
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.7;
+    max-width: none;
+  }
+
+  .article-cta {
+    margin-top: var(--space-3xl);
+    padding: var(--space-2xl);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-xl);
+    text-align: center;
+  }
+
+  .article-cta h2 {
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    margin-bottom: var(--space-sm);
+  }
+
+  .article-cta p {
+    margin: 0 auto var(--space-xl);
+    max-width: 58ch;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .article-cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .related-section {
+    margin-top: var(--space-3xl);
+  }
+
+  .related-section h2 {
+    font-size: 1.35rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition:
+      border-color var(--duration-normal) var(--ease-out),
+      transform var(--duration-normal) var(--ease-out);
+  }
+
+  .related-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+  }
+
+  .related-meta {
+    font-size: 0.78rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .related-card h3 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .related-card p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 640px) {
+    .tldr-box,
+    .article-cta {
+      padding: var(--space-lg);
+    }
+
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

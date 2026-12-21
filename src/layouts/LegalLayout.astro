@@ -2,15 +2,43 @@
 import BaseLayout from "./BaseLayout.astro";
 import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
+import { buildBreadcrumbSchema, buildOrganizationSchema } from "../data/site";
 
 interface Props {
-  title: string;
+  title?: string;
+  description?: string;
+  frontmatter?: {
+    title?: string;
+    description?: string;
+  };
 }
 
-const { title } = Astro.props;
+const title = Astro.props.title ?? Astro.props.frontmatter?.title ?? "Legal";
+const description =
+  Astro.props.description ??
+  Astro.props.frontmatter?.description ??
+  `${title} for SMBuddy, operated by Holy Traction OÜ (Tallinn, Estonia).`;
+
+const pathname = Astro.url.pathname;
+const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`;
+const markdownHref = `${normalizedPath}index.md`;
+
+const jsonLd = [
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: title, path: normalizedPath },
+  ]),
+];
 ---
 
-<BaseLayout title={`${title} – SMBuddy`}>
+<BaseLayout
+  title={`${title} – SMBuddy`}
+  description={description}
+  canonicalPath={normalizedPath}
+  markdownHref={markdownHref}
+  jsonLd={jsonLd}
+>
   <NavBar />
   <main>
     <section class="section legal-section">
@@ -80,6 +108,11 @@ const { title } = Astro.props;
   .legal-content :global(ol) {
     padding-left: 1.5em;
     margin-bottom: var(--space-md);
+    list-style: disc;
+  }
+
+  .legal-content :global(ol) {
+    list-style: decimal;
   }
 
   .legal-content :global(li) {

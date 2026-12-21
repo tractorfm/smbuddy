@@ -13,9 +13,13 @@
       <a href="/#benefits">What we build</a>
       <a href="/#how">How it works</a>
       <a href="/#pricing">Pricing</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/security/">Security</a>
+      <a href="/articles/">Articles</a>
     </div>
-    <a href="/#booking" class="btn btn-primary btn-sm nav-cta">Book intro call</a>
+    <div class="nav-actions">
+      <a href="/articles/" class="nav-mobile-link">Articles</a>
+      <a href="/#booking" class="btn btn-primary btn-sm nav-cta">Book intro call</a>
+    </div>
   </div>
 </nav>
 
@@ -92,13 +96,31 @@
     color: var(--text-primary);
   }
 
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    flex-shrink: 0;
+  }
+
+  .nav-mobile-link {
+    display: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
   .nav-cta {
     flex-shrink: 0;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 780px) {
     .nav-links {
       display: none;
+    }
+
+    .nav-mobile-link {
+      display: inline-block;
     }
   }
 </style>

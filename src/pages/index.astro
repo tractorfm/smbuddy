@@ -7,13 +7,28 @@ import SocialProof from "../components/SocialProof.astro";
 import Benefits from "../components/Benefits.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import Pricing from "../components/Pricing.astro";
+import LatestArticles from "../components/LatestArticles.astro";
 import Faq from "../components/Faq.astro";
 import Founder from "../components/Founder.astro";
 import Booking from "../components/Booking.astro";
 import Footer from "../components/Footer.astro";
+import {
+  HOMEPAGE_FAQS,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildServiceSchema,
+  buildWebsiteSchema,
+} from "../data/site";
+
+const jsonLd = [
+  buildOrganizationSchema(),
+  buildWebsiteSchema(),
+  buildServiceSchema(),
+  buildFaqSchema(HOMEPAGE_FAQS),
+];
 ---
 
-<BaseLayout>
+<BaseLayout canonicalPath="/" markdownHref="/index.md" jsonLd={jsonLd}>
   <NavBar />
   <main>
     <Hero />
@@ -22,6 +37,7 @@ import Footer from "../components/Footer.astro";
     <Benefits />
     <HowItWorks />
     <Pricing />
+    <LatestArticles />
     <Faq />
     <Founder />
     <Booking />

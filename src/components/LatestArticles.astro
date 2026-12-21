@@ -1,0 +1,113 @@
+---
+import { getCollection } from "astro:content";
+
+const allArticles = (await getCollection("articles")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const articles = allArticles.slice(0, 6);
+---
+
+{
+  articles.length > 0 && (
+    <section class="section" id="guides">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="eyebrow">Practical Guides</span>
+          <h2>AI integration without the hype</h2>
+          <p>
+            Honest breakdowns of automation costs, self-hosted tools, data
+            ownership, and real small-business workflows.
+          </p>
+        </div>
+
+        <div class="guides-grid">
+          {articles.map((article, i) => (
+            <a
+              href={`/articles/${article.id}/`}
+              class="guide-card"
+              data-animate
+              style={`--stagger: ${i + 1}`}
+            >
+              <span class="guide-meta">
+                {article.data.category} · {article.data.readingTime}
+              </span>
+              <h3>{article.data.title}</h3>
+              <p>{article.data.description}</p>
+              <span class="guide-read">Read guide →</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="guides-more" data-animate>
+          <a href="/articles/" class="btn btn-secondary">
+            Browse all {allArticles.length} articles
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-xl);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition:
+      border-color var(--duration-normal) var(--ease-out),
+      transform var(--duration-normal) var(--ease-out);
+  }
+
+  .guide-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-3px);
+  }
+
+  .guide-meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+  }
+
+  .guide-card h3 {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .guide-card p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .guide-read {
+    margin-top: var(--space-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-teal);
+  }
+
+  .guides-more {
+    margin-top: var(--space-2xl);
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    .guides-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
