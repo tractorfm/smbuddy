@@ -1,43 +1,57 @@
-# Astro Starter Kit: Minimal
+# SMBuddy — Subscription AI Integration for Small Business
+
+Official website and public content repository for **[SMBuddy](https://smbuddy.co/)** — practical AI integration, workflow automation, and personalized AI-built internal tools for small businesses on a flat monthly subscription.
+
+- **Website:** https://smbuddy.co/
+- **Security, Data Ownership & Architecture:** https://smbuddy.co/security/
+- **Practical AI Guides (Articles):** https://smbuddy.co/articles/
+- **Machine-Readable Site Index (`/llms.txt`):** https://smbuddy.co/llms.txt
+- **Book a 20-min Intro Call:** https://cal.com/smbuddy/intro
+- **Contact:** hey@smbuddy.co (Privacy / DPA: privacy@smbuddy.co)
+
+---
+
+## Key Facts
+
+- **Operator / Legal Entity:** Holy Traction OÜ (`Sepapaja tn 6, 15551 Tallinn, Estonia`, EU)
+- **Delivery Team:** [Boris Karulin](https://linkedin.com/in/borkasm/) ([@karulin](https://x.com/karulin)) and Kirill L. — senior engineers with 15+ years of hands-on IT experience (not outsourced to anonymous freelancers)
+- **Pricing:** Flat monthly subscription — **$6,000/month** limited-time offer (standard $7,500/month), VAT not included; pause up to once every 7 days for up to 180 days total
+- **Workflow:** Async-first via shared Trello board; unlimited queued requests, one active request at a time; first meaningful working result typically in **24–48 hours**
+- **100% Client-Owned Infrastructure:** Every workflow, AI assistant, bot, and dashboard is deployed inside your own accounts, repositories, and cloud/VPS servers (zero vendor lock-in; SMBuddy does not host client production tools or business data on SMBuddy servers)
+- **Core Stack:** OpenClaw, [chatcode.dev](https://chatcode.dev/), self-hosted n8n, WhatsApp Business Cloud API, Telegram Bot API, Google Workspace, Slack, Stripe, OpenAI API, Anthropic API
+- **Scope Boundaries:** Internal tools, AI assistants, WhatsApp/Telegram bots, n8n automations, lightweight CRMs, dashboards, and SEO/AEO workers. SMBuddy does **not** build public multi-tenant SaaS products and does not claim SOC 2 / ISO 27001 / HIPAA certifications.
+
+---
+
+## Published Practical Guides
+
+- [From Rigid SaaS to Personalized AI-Built Software](https://smbuddy.co/articles/from-saas-to-personalized-ai-software/) ([`.md`](https://smbuddy.co/articles/from-saas-to-personalized-ai-software.md))
+- [Personalized SEO & AEO for Small Businesses](https://smbuddy.co/articles/small-business-seo-aeo-ai-visibility-guide/) ([`.md`](https://smbuddy.co/articles/small-business-seo-aeo-ai-visibility-guide.md))
+- [Fixing Broken Small-Business Data Flows: AI Pipelines & Lightweight CRMs](https://smbuddy.co/articles/lightweight-crm-ai-data-flow-automation-small-business/) ([`.md`](https://smbuddy.co/articles/lightweight-crm-ai-data-flow-automation-small-business.md))
+- [AI Automation Agency vs. In-House Engineer vs. Subscription Integration (2026 Cost & ROI Guide)](https://smbuddy.co/articles/ai-automation-agency-vs-in-house-vs-subscription/) ([`.md`](https://smbuddy.co/articles/ai-automation-agency-vs-in-house-vs-subscription.md))
+- [Self-Hosted n8n vs. Zapier vs. Make for Small Business Automation](https://smbuddy.co/articles/self-hosted-n8n-vs-zapier-vs-make-small-business/) ([`.md`](https://smbuddy.co/articles/self-hosted-n8n-vs-zapier-vs-make-small-business.md))
+- [How Small Businesses Deploy AI Agents on WhatsApp, Telegram, and Email](https://smbuddy.co/articles/whatsapp-telegram-ai-agents-small-business-guide/) ([`.md`](https://smbuddy.co/articles/whatsapp-telegram-ai-agents-small-business-guide.md))
+- [Why Small Businesses Get Trapped by AI Agencies—and How to Own Your AI Stack](https://smbuddy.co/articles/own-your-ai-stack-avoid-vendor-lock-in/) ([`.md`](https://smbuddy.co/articles/own-your-ai-stack-avoid-vendor-lock-in.md))
+
+---
+
+## Technical SEO & AEO Architecture in This Repo
+
+This site is built with **Astro** (`output: "static"`) and deployed on **Cloudflare Pages** with AI-crawler-friendly conventions baked in:
+
+- **Parallel Markdown Mirrors + Edge Negotiation:** Every core page and article generates a static `.md` mirror (`src/pages/*.md.ts`, `src/pages/articles/[slug].md.ts`), and `functions/_middleware.js` serves Markdown automatically whenever a client sends `Accept: text/markdown` (`Vary: Accept`).
+- **Auto-Generated Discovery Files:** `/llms.txt` (`src/pages/llms.txt.ts`), `/sitemap.xml` (`src/pages/sitemap.xml.ts`), `/rss.xml` (`src/pages/rss.xml.ts`), and `public/robots.txt`.
+- **Synced JSON-LD Structured Data:** Centralized in `src/data/site.ts` (`Organization`, `WebSite`, `Service`/`Offer`, `FAQPage`, `Article`, `CollectionPage`, `BreadcrumbList`).
+- **Canonical Host Enforcement:** `functions/_middleware.js` permanently redirects legacy `smbuddy-landing.pages.dev` and `www.smbuddy.co` hosts to `https://smbuddy.co` and emits `X-Robots-Tag: noindex, nofollow` on preview deployments.
+- **Privacy-First Telemetry:** Zero ad pixels; optional Google Analytics is geo-gated at the edge (`functions/api/consent-region.js`) and disabled by default in EEA/UK/CH without explicit opt-in.
+
+---
+
+## Local Development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev       # Local dev server at http://localhost:4321
+npm run build     # Build static site to ./dist/
+npx astro check   # Type-check Astro & TypeScript files
 ```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
