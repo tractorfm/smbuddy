@@ -29,6 +29,12 @@ export const GET: APIRoute = async () => {
       priority: "1.0",
     },
     {
+      loc: `${SITE.url}/seo-aeo/`,
+      lastmod: latestArticleDate,
+      changefreq: "monthly",
+      priority: "0.9",
+    },
+    {
       loc: `${SITE.url}/security/`,
       lastmod: latestArticleDate,
       changefreq: "monthly",

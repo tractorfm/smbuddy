@@ -52,6 +52,7 @@ export const GET: APIRoute = async () => {
     "",
     "## Documentation & Policies",
     "",
+    `- [Technical SEO & AEO for Small Business](${SITE.url}/seo-aeo.md) (${SITE.url}/seo-aeo/)`,
     `- [Security, Data Ownership & Architecture](${SITE.url}/security.md) (${SITE.url}/security/)`,
     `- [Privacy Policy](${SITE.url}/privacy/index.md) (${SITE.url}/privacy/)`,
     `- [Terms of Service](${SITE.url}/terms/index.md) (${SITE.url}/terms/)`,

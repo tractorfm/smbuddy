@@ -3,6 +3,7 @@
 Official website and public content repository for **[SMBuddy](https://smbuddy.co/)** — practical AI integration, workflow automation, and personalized AI-built internal tools for small businesses on a flat monthly subscription.
 
 - **Website:** https://smbuddy.co/
+- **Technical SEO & AEO for Small Business:** https://smbuddy.co/seo-aeo/
 - **Security, Data Ownership & Architecture:** https://smbuddy.co/security/
 - **Practical AI Guides (Articles):** https://smbuddy.co/articles/
 - **Machine-Readable Site Index (`/llms.txt`):** https://smbuddy.co/llms.txt
@@ -25,6 +26,11 @@ Official website and public content repository for **[SMBuddy](https://smbuddy.c
 
 ## Published Practical Guides
 
+- [Turning Vibe-Coded AI Prototypes Into Production Internal Tools](https://smbuddy.co/articles/vibe-coding-to-production-internal-tools-small-business/) ([`.md`](https://smbuddy.co/articles/vibe-coding-to-production-internal-tools-small-business.md))
+- [How to Migrate Off a $400+/Month Zapier or Make Bill to Hardened Self-Hosted n8n](https://smbuddy.co/articles/migrate-zapier-make-to-self-hosted-n8n-playbook/) ([`.md`](https://smbuddy.co/articles/migrate-zapier-make-to-self-hosted-n8n-playbook.md))
+- [Building a Live Stripe + CRM Founder Dashboard Inside Your Own Stack](https://smbuddy.co/articles/stripe-live-revenue-churn-dashboard-without-bi-bloat/) ([`.md`](https://smbuddy.co/articles/stripe-live-revenue-churn-dashboard-without-bi-bloat.md))
+- [How to Build a Private AI Executive Assistant for Gmail Triage and Daily Briefings](https://smbuddy.co/articles/private-gmail-telegram-daily-founder-briefing-ai-assistant/) ([`.md`](https://smbuddy.co/articles/private-gmail-telegram-daily-founder-briefing-ai-assistant.md))
+- [Comparing EU Subscription AI Integration Partners (2026)](https://smbuddy.co/articles/eu-gdpr-ai-integration-partners-comparison-2026/) ([`.md`](https://smbuddy.co/articles/eu-gdpr-ai-integration-partners-comparison-2026.md))
 - [From Rigid SaaS to Personalized AI-Built Software](https://smbuddy.co/articles/from-saas-to-personalized-ai-software/) ([`.md`](https://smbuddy.co/articles/from-saas-to-personalized-ai-software.md))
 - [Personalized SEO & AEO for Small Businesses](https://smbuddy.co/articles/small-business-seo-aeo-ai-visibility-guide/) ([`.md`](https://smbuddy.co/articles/small-business-seo-aeo-ai-visibility-guide.md))
 - [Fixing Broken Small-Business Data Flows: AI Pipelines & Lightweight CRMs](https://smbuddy.co/articles/lightweight-crm-ai-data-flow-automation-small-business/) ([`.md`](https://smbuddy.co/articles/lightweight-crm-ai-data-flow-automation-small-business.md))

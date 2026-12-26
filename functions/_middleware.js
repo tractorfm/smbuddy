@@ -8,6 +8,8 @@ const MARKDOWN_ROUTES = new Map([
   ["/", "/index.md"],
   ["/security", "/security.md"],
   ["/security/", "/security.md"],
+  ["/seo-aeo", "/seo-aeo.md"],
+  ["/seo-aeo/", "/seo-aeo.md"],
   ["/articles", "/articles/index.md"],
   ["/articles/", "/articles/index.md"],
   ["/privacy", "/privacy/index.md"],

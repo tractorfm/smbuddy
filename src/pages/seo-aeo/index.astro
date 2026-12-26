@@ -1,0 +1,412 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NavBar from "../../components/NavBar.astro";
+import Footer from "../../components/Footer.astro";
+import {
+  SITE,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  type FaqItem,
+} from "../../data/site";
+
+const seoAeoFaqs: FaqItem[] = [
+  {
+    q: "What does SMBuddy build for small-business technical SEO and AEO?",
+    a: "We upgrade your site architecture for both Google/Bing and AI answer engines: static fast HTML paired with parallel .md mirrors and Accept: text/markdown edge negotiation, auto-generated /llms.txt, synced JSON-LD (Organization, Service, Offer, FAQPage, Article, BreadcrumbList), a dedicated /security/ or technical trust page, automated sitemap/RSS/IndexNow pipelines, narrow pain-point guides, and blank-context AI visibility audits across ChatGPT, Perplexity, Claude, Grok, and Google AI Mode.",
+  },
+  {
+    q: "How is this different from a traditional $3,000/month SEO agency?",
+    a: "Traditional agencies sell generic blog posts and monthly PDF reports without touching your site architecture, edge headers, Markdown endpoints, or AI crawlability. SMBuddy is a hands-on engineering partner: we ship the actual technical implementation inside your repository and Cloudflare/hosting stack, wire automated indexing and monitoring workers, and leave you owning 100% of the code and content.",
+  },
+  {
+    q: "Can we pause the subscription once our SEO & AEO foundation is built?",
+    a: "Yes. Many small businesses use SMBuddy for 1–2 active months to ship their full SEO/AEO technical architecture, initial article wave, and automated indexing/tracking workers, then pause billing (up to 180 days) while everything keeps running inside their own stack.",
+  },
+  {
+    q: "How quickly do AI engines like Perplexity, ChatGPT, and Claude reflect these updates?",
+    a: "Once AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot) are unblocked and pages are submitted via Google Search Console, Bing Webmaster Tools, and IndexNow, engines routinely read /llms.txt, /security/, and new guides within hours to days—with unprompted category mentions compounding as off-site citations grow.",
+  },
+];
+
+const deliverables = [
+  {
+    title: "Parallel .md Mirrors & Edge Negotiation",
+    text: "Every core page and article ships a clean Markdown twin (.md) plus Cloudflare/edge Accept: text/markdown negotiation so AI agents parse facts with zero HTML chrome.",
+  },
+  {
+    title: "Dynamic /llms.txt & Crawler Access",
+    text: "Auto-generated /llms.txt with verifiable key facts, explicit robots.txt welcoming search & AI bots, and verification that WAF/Cloudflare isn't silently returning 403s.",
+  },
+  {
+    title: "Synced JSON-LD Structured Data",
+    text: "Organization, WebSite, Service/Offer pricing, FAQPage, Article, and BreadcrumbList schemas generated from one data source so markup never drifts from page copy.",
+  },
+  {
+    title: "Technical Trust & Entity Architecture",
+    text: "Visible legal entity and leadership signals in the footer plus a dedicated /security/ or /how-it-works/ proof page stating exact specs and honest limitations.",
+  },
+  {
+    title: "Automated Indexing & Monitoring Workers",
+    text: "Auto-generated XML sitemap, RSS feed, IndexNow key + deploy ping pipeline, Bing Webmaster API submission, and Search Console performance tracking.",
+  },
+  {
+    title: "Blank-Context 6-Engine AI Visibility Audits",
+    text: "Repeatable incognito testing across ChatGPT, Perplexity, Claude, Grok, and Google AI Mode with follow-up diagnostics that separate crawl/discovery gaps from trust gaps.",
+  },
+];
+
+const jsonLd = [
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Technical SEO & AEO", path: "/seo-aeo/" },
+  ]),
+  {
+    "@type": "Service",
+    "@id": `${SITE.url}/seo-aeo/#service`,
+    name: "SMBuddy Technical SEO & AEO (AI Visibility) for Small Business",
+    serviceType: "Technical SEO and Answer Engine Optimization Implementation",
+    description:
+      "Hands-on technical SEO and AEO implementation for small businesses: /llms.txt, parallel .md mirrors, Accept: text/markdown edge negotiation, synced JSON-LD, IndexNow/Bing/GSC pipelines, narrow pain-point content, and multi-engine AI visibility audits.",
+    url: `${SITE.url}/seo-aeo/`,
+    provider: { "@id": `${SITE.url}/#organization` },
+    areaServed: ["US", "EU", "GB", "CA", "AU", "Worldwide"],
+    offers: {
+      "@type": "Offer",
+      name: "Included in SMBuddy Monthly Subscription",
+      price: String(SITE.pricing.currentMonthly),
+      priceCurrency: SITE.pricing.currency,
+      url: `${SITE.url}/#pricing`,
+    },
+  },
+  buildFaqSchema(seoAeoFaqs),
+];
+---
+
+<BaseLayout
+  title="Technical SEO & AEO (AI Visibility) for Small Business – SMBuddy"
+  description="Hands-on technical SEO and Answer Engine Optimization (AEO) built inside your own stack: /llms.txt, Markdown mirrors, Accept: text/markdown, synced JSON-LD, IndexNow, and multi-engine AI visibility audits."
+  canonicalPath="/seo-aeo/"
+  markdownHref="/seo-aeo.md"
+  jsonLd={jsonLd}
+>
+  <NavBar />
+  <main>
+    <section class="section aeo-section">
+      <div class="container">
+        <div class="aeo-shell">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Technical SEO &amp; AEO</span>
+          </nav>
+
+          <header class="aeo-header">
+            <span class="eyebrow">Technical SEO &amp; Answer Engine Optimization</span>
+            <h1>Get Found and Cited by Google, ChatGPT, Claude, and Perplexity</h1>
+            <p class="aeo-lead">
+              Most small businesses are invisible to AI assistants because of
+              silent technical blockers—403 bot rules, missing structured data,
+              thin trust signals, and unindexed pages. We implement the full
+              modern SEO &amp; AEO stack directly inside your repository and
+              hosting infrastructure.
+            </p>
+            <div class="aeo-actions">
+              <a href="/#booking" class="btn btn-primary">Book 20-min intro call</a>
+              <a href="/articles/small-business-seo-aeo-ai-visibility-guide/" class="btn btn-secondary">
+                Read the full SEO/AEO playbook
+              </a>
+            </div>
+          </header>
+
+          <div class="deliverables-grid">
+            {
+              deliverables.map((item) => (
+                <div class="deliverable-card">
+                  <h2>{item.title}</h2>
+                  <p>{item.text}</p>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="aeo-prose">
+            <h2>Live Proof: Inspect Our Own Implementation</h2>
+            <p>
+              Everything we build for clients runs in production right here on{" "}
+              <code>smbuddy.co</code>. You can inspect every piece directly:
+            </p>
+            <ul>
+              <li>
+                <strong>Machine-readable index:</strong>{" "}
+                <a href="/llms.txt">/llms.txt</a>
+              </li>
+              <li>
+                <strong>Parallel Markdown mirrors:</strong>{" "}
+                <a href="/index.md">/index.md</a>,{" "}
+                <a href="/security.md">/security.md</a>,{" "}
+                <a href="/seo-aeo.md">/seo-aeo.md</a>, and every article at{" "}
+                <code>/articles/&lt;slug&gt;.md</code> (plus edge{" "}
+                <code>Accept: text/markdown</code> content negotiation)
+              </li>
+              <li>
+                <strong>Technical trust &amp; ownership page:</strong>{" "}
+                <a href="/security/">/security/</a>
+              </li>
+              <li>
+                <strong>Discovery feeds:</strong>{" "}
+                <a href="/sitemap.xml">/sitemap.xml</a>,{" "}
+                <a href="/rss.xml">/rss.xml</a>, and{" "}
+                <a href="/robots.txt">/robots.txt</a>
+              </li>
+            </ul>
+
+            <h2>How It Fits Inside Your SMBuddy Subscription</h2>
+            <p>
+              Technical SEO &amp; AEO implementation is included in SMBuddy's
+              flat monthly subscription (<strong>$6,000/month</strong>{" "}
+              limited-time offer, standard $7,500/month, VAT excluded; pause
+              anytime for up to 180 days). Queue your site overhaul, initial
+              narrow pain-point guides, automated IndexNow/GSC/AI-visibility
+              workers, and any other internal AI workflows on the same Trello
+              board—all deployed inside your own accounts with{" "}
+              <strong>zero vendor lock-in</strong>.
+            </p>
+          </div>
+
+          <section class="aeo-faq" aria-labelledby="aeo-faq-heading">
+            <h2 id="aeo-faq-heading">Frequently Asked Questions</h2>
+            <div class="aeo-faq-list">
+              {
+                seoAeoFaqs.map((faq) => (
+                  <details class="aeo-faq-item" open>
+                    <summary>{faq.q}</summary>
+                    <p>{faq.a}</p>
+                  </details>
+                ))
+              }
+            </div>
+          </section>
+
+          <aside class="aeo-cta">
+            <h2>Want to see why AI engines skip your site today?</h2>
+            <p>
+              Book a 20-minute intro call and we will check your live crawler
+              status, structured data, and AI visibility gaps on the call.
+            </p>
+            <div class="aeo-actions">
+              <a href="/#booking" class="btn btn-primary">Book intro call</a>
+              <a href="/security/" class="btn btn-secondary">
+                Security &amp; data ownership
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .aeo-section {
+    padding-top: calc(80px + var(--space-2xl));
+  }
+
+  .aeo-shell {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.825rem;
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-lg);
+  }
+
+  .breadcrumbs a {
+    color: var(--text-secondary);
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--text-primary);
+  }
+
+  .aeo-header {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .aeo-header h1 {
+    font-size: clamp(2rem, 4.6vw, 3.1rem);
+    line-height: 1.12;
+    margin-bottom: var(--space-md);
+  }
+
+  .aeo-lead {
+    font-size: 1.08rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 68ch;
+    margin-bottom: var(--space-xl);
+  }
+
+  .aeo-actions {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .deliverable-card {
+    padding: var(--space-xl);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .deliverable-card h2 {
+    font-size: 1.12rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .deliverable-card p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .aeo-prose h2 {
+    font-size: 1.45rem;
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .aeo-prose p {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    line-height: 1.75;
+    margin-bottom: var(--space-md);
+    max-width: none;
+  }
+
+  .aeo-prose strong {
+    color: var(--text-primary);
+  }
+
+  .aeo-prose a {
+    color: #6ba3f7;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .aeo-prose a:hover {
+    color: var(--accent-teal);
+  }
+
+  .aeo-prose ul {
+    padding-left: 1.5em;
+    margin-bottom: var(--space-lg);
+    list-style: disc;
+  }
+
+  .aeo-prose li {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.75;
+    margin-bottom: var(--space-xs);
+  }
+
+  .aeo-prose code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+
+  .aeo-faq {
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+  }
+
+  .aeo-faq h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .aeo-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .aeo-faq-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .aeo-faq-item summary {
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .aeo-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .aeo-faq-item p {
+    margin-top: var(--space-sm);
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.7;
+    max-width: none;
+  }
+
+  .aeo-cta {
+    margin-top: var(--space-3xl);
+    padding: var(--space-2xl);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-xl);
+    text-align: center;
+  }
+
+  .aeo-cta h2 {
+    font-size: 1.55rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .aeo-cta p {
+    margin: 0 auto var(--space-xl);
+    color: var(--text-secondary);
+  }
+
+  .aeo-cta .aeo-actions {
+    justify-content: center;
+  }
+
+  @media (max-width: 720px) {
+    .deliverables-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
