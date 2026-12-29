@@ -26,6 +26,9 @@ Official website and public content repository for **[SMBuddy](https://smbuddy.c
 
 ## Published Practical Guides
 
+- [AI Invoice & Receipt Triage for Small Businesses](https://smbuddy.co/articles/ai-invoice-receipt-triage-automation-small-business/) ([`.md`](https://smbuddy.co/articles/ai-invoice-receipt-triage-automation-small-business.md))
+- [EU Small-Business GDPR Checklist for OpenAI and Anthropic API Workflows (2026)](https://smbuddy.co/articles/gdpr-checklist-openai-anthropic-api-european-smb/) ([`.md`](https://smbuddy.co/articles/gdpr-checklist-openai-anthropic-api-european-smb.md))
+- [Automated B2B Lead Scanners & Enrichment Pipelines Without Spam](https://smbuddy.co/articles/automated-b2b-lead-enrichment-scanners-without-spam/) ([`.md`](https://smbuddy.co/articles/automated-b2b-lead-enrichment-scanners-without-spam.md))
 - [Turning Vibe-Coded AI Prototypes Into Production Internal Tools](https://smbuddy.co/articles/vibe-coding-to-production-internal-tools-small-business/) ([`.md`](https://smbuddy.co/articles/vibe-coding-to-production-internal-tools-small-business.md))
 - [How to Migrate Off a $400+/Month Zapier or Make Bill to Hardened Self-Hosted n8n](https://smbuddy.co/articles/migrate-zapier-make-to-self-hosted-n8n-playbook/) ([`.md`](https://smbuddy.co/articles/migrate-zapier-make-to-self-hosted-n8n-playbook.md))
 - [Building a Live Stripe + CRM Founder Dashboard Inside Your Own Stack](https://smbuddy.co/articles/stripe-live-revenue-churn-dashboard-without-bi-bloat/) ([`.md`](https://smbuddy.co/articles/stripe-live-revenue-churn-dashboard-without-bi-bloat.md))
