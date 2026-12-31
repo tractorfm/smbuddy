@@ -125,7 +125,7 @@ export const WHAT_WE_BUILD = [
   {
     title: "SEO & AEO Workers",
     summary:
-      "Search and AI visibility — technical SEO/AEO setup, /llms.txt, Markdown mirrors, structured data, keyword tracking, and content pipelines running in the background.",
+      "Search and AI visibility — /llms.txt, parallel .md mirrors (Accept: text/markdown), synced JSON-LD structured data, automated IndexNow/Bing/GSC indexing, content pipelines, and recurring multi-engine AI visibility tracking across ChatGPT, Perplexity, Claude, Grok, Gemini, and Google AI Mode.",
   },
   {
     title: "Lead Scanners",
